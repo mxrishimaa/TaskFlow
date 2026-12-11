@@ -13,16 +13,56 @@ while opcao != 6:
     opcao = int(input("Escolha uma opção: "))
 
     if opcao == 1:
-        print("Opção escolhida: Adicionar tarefa\n")
+        print("\nOpção escolhida: Adicionar tarefa\n")
+
+        tarefa_name = ""
 
         while tarefa_name == "":
-            tarefa_name = str(input("Qual o nome da tarefa?\n")).capitalize().strip()
-            print("O nome da tarefa não pode estar vazio. Tente novamente") 
+            tarefa_name = input("Qual o nome da tarefa?\n").capitalize().strip()
+            
+            if tarefa_name != "":
+                tarefa_desc = input("Digite a descrição da tarefa: ").strip()
+                lista_tarefas.append({
+                    "tarefa": tarefa_name, 
+                    "descricao": tarefa_desc,
+                    "concluida": False
+                    })
+                
+                print("Tarefa adicionada com sucesso! Para listar as tarefas, digite '2' no menu principal.")
+            else:
+                print("O nome da tarefa não pode estar vazio. Tente novamente")
 
     elif opcao == 2:
-        print("Listar tarefa")
+        print("\nOpção escolhida: Listar tarefa\n")
+
+        if not lista_tarefas:
+            print("A lista está vazia")
+        else:
+            for indice, tarefa in enumerate(lista_tarefas, start=1):
+                print(f"\n{indice} - {tarefa['tarefa']}")
+                print(f"Descrição: {tarefa['descricao']}")
+
     elif opcao == 3:
-        print("Concluir tarefa")
+        print("\nOpção escolhida: Concluir tarefa\n")
+
+        if not lista_tarefas:
+            print("A lista está vazia")
+        else:
+            for indice, tarefa in enumerate(lista_tarefas, start=1):
+                print(f"\n{indice} - {tarefa['tarefa']}")
+                print(f"Descrição: {tarefa['descricao']}")
+        
+        tarefa_esc = int(input("Qual tarefa você deseja concluir?"))
+
+        if tarefa_esc not in lista_tarefas:
+            print("A tarefa não existe")
+        else:
+            confirm = input("Confirme a conclusão: (S/N) ou (Y/N)").strip().lower()
+            if confirm == "s" or confirm == "y":
+               
+
+        
+
     elif opcao == 4:
         print("Editar tarefa")
     elif opcao == 5:
