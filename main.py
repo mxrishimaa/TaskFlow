@@ -25,7 +25,8 @@ while opcao != 6:
                 lista_tarefas.append({
                     "tarefa": tarefa_name, 
                     "descricao": tarefa_desc,
-                    "concluida": False
+                    "concluida": False,
+                    "andamento": "Em andamento"
                     })
                 
                 print("Tarefa adicionada com sucesso! Para listar as tarefas, digite '2' no menu principal.")
@@ -41,6 +42,7 @@ while opcao != 6:
             for indice, tarefa in enumerate(lista_tarefas, start=1):
                 print(f"\n{indice} - {tarefa['tarefa']}")
                 print(f"Descrição: {tarefa['descricao']}")
+                print(f"Situação: {tarefa['andamento']}")
 
     elif opcao == 3:
         print("\nOpção escolhida: Concluir tarefa\n")
@@ -51,17 +53,19 @@ while opcao != 6:
             for indice, tarefa in enumerate(lista_tarefas, start=1):
                 print(f"\n{indice} - {tarefa['tarefa']}")
                 print(f"Descrição: {tarefa['descricao']}")
+                print(f"Situação: {tarefa['andamento']}")
+
         
         tarefa_esc = int(input("Qual tarefa você deseja concluir?"))
 
-        if tarefa_esc not in lista_tarefas:
-            print("A tarefa não existe")
-        else:
+        if 1 <= tarefa_esc <= len(lista_tarefas):
             confirm = input("Confirme a conclusão: (S/N) ou (Y/N)").strip().lower()
             if confirm == "s" or confirm == "y":
-               
-
-        
+                lista_tarefas[tarefa_esc - 1]['concluida'] = True
+                lista_tarefas[tarefa_esc - 1]['andamento'] = "Concluída"
+                print("A tarefa foi concluída!")
+        else:
+             print("A tarefa não existe")        
 
     elif opcao == 4:
         print("Editar tarefa")
