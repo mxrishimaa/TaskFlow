@@ -1,17 +1,4 @@
-import json
-
-ARQUIVO = "tarefas.json"
-
-def salvar_tarefas():
-    with open(ARQUIVO, "w", encoding="utf-8") as arquivo:
-        json.dump(lista_tarefas, arquivo, ensure_ascii=False, indent=4)
-
-def carregar_tarefas():
-    try:
-        with open(ARQUIVO, "r", encoding="utf-8") as arquivo:
-            return json.load(arquivo)
-    except FileNotFoundError:
-        return []
+from services.tarefas import salvar_tarefas, carregar_tarefas
 
 lista_tarefas = carregar_tarefas()
 opcao = 0
@@ -48,7 +35,7 @@ while opcao != 6:
                     "andamento": "Em andamento"
                     })
 
-                salvar_tarefas()
+                salvar_tarefas(lista_tarefas)
                 
                 print("Tarefa adicionada com sucesso! Para listar as tarefas, digite '2' no menu principal.")
             else:
@@ -89,7 +76,7 @@ while opcao != 6:
                         lista_tarefas[tarefa_esc - 1]['andamento'] = "Concluída"
                         print("A tarefa foi concluída!")
 
-                        salvar_tarefas()
+                        salvar_tarefas(lista_tarefas)
 
                     elif confirm == "n":
                         print("Operação cancelada")
@@ -129,7 +116,7 @@ while opcao != 6:
                     tarefa_selecionada['descricao'] = new_desc
                 print("A tarefa foi atualizada com sucesso!")
 
-                salvar_tarefas()
+                salvar_tarefas(lista_tarefas)
 
             else:
                 print("A tarefa não existe.")
@@ -162,7 +149,7 @@ while opcao != 6:
                     lista_tarefas.pop(tarefa_del - 1)
                     print("A tarefa foi excluida com sucesso.\n")
 
-                    salvar_tarefas()
+                    salvar_tarefas(lista_tarefas)
                 
                 elif confirmacao_del == "n":
                     print("Operação cancelada.\n")
@@ -172,7 +159,7 @@ while opcao != 6:
                 print("A tarefa não existe.\n")
 
     elif opcao == 6:
-        salvar_tarefas()
+        salvar_tarefas(lista_tarefas)
         print("Encerrando...")
     else:
         print("Opção inválida")

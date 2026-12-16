@@ -4,5 +4,11 @@
         "descricao": "10PM - Beira mar",
         "concluida": false,
         "andamento": "Em andamento"
+    },
+    {
+        "tarefa": "Escutar música",
+        "descricao": "Spotify",
+        "concluida": true,
+        "andamento": "Concluída"
     }
 ]
