@@ -100,7 +100,7 @@ while opcao != 6:
             try:
                 tarefa_edit = int(input("Digite o índice da tarefa: "))
             except ValueError:
-                print("Entrada inválida, digite apenas números.")
+                print("Entrada inválida, digite apenas números.\n")
                 continue
 
             if 1 <= tarefa_edit <= len(lista_tarefas):
