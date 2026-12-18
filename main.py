@@ -37,7 +37,6 @@ while opcao != 6:
         print("Opção escolhida: 4 - Editar tarefa\n")
         editar_tarefa(lista_tarefas)
         salvar_tarefas(lista_tarefas)
-        
 
     elif opcao == 5:
         print("Opção escolhida: 5 - Excluir tarefa\n")

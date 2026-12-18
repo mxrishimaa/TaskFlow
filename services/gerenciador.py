@@ -31,12 +31,9 @@ def concluir_tarefa(lista_tarefas):
     if not lista_tarefas:
         print("A lista está vazia")
     else:
-        for indice, tarefa in enumerate(lista_tarefas, start=1):
-            print(f"\n{indice} - {tarefa['tarefa']}")
-            print(f"Descrição: {tarefa['descricao']}")
-            print(f"Situação: {tarefa['andamento']}")
+        listar_tarefas(lista_tarefas)
 
-        try:
+        try:  
             tarefa_esc = int(input("\nQual tarefa você deseja concluir? "))
         except ValueError:
             print("Entrada inválida! Digite apenas números.")
@@ -61,10 +58,7 @@ def editar_tarefa(lista_tarefas):
         print("A lista está vazia")
     else:
         print("Qual tarefa você deseja editar? \n")
-        for indice, tarefa in enumerate(lista_tarefas, start=1):
-            print(f"{indice} - {tarefa['tarefa']}")
-            print(f"Descrição: {tarefa['descricao']}")
-            print(f"Situação: {tarefa['andamento']}\n")
+        listar_tarefas(lista_tarefas)
 
         try:
             tarefa_edit = int(input("Digite o índice da tarefa: "))
@@ -93,10 +87,7 @@ def excluir_tarefa(lista_tarefas):
         print("A lista está vazia.")
     else:
         print("Tarefas disponíveis: ")
-        for indice, tarefa in enumerate(lista_tarefas, start=1):
-            print(f"{indice} - {tarefa['tarefa']}")
-            print(f"Descrição: {tarefa['descricao']}")
-            print(f"Situação: {tarefa['andamento']}")
+        listar_tarefas(lista_tarefas)
             
         try:
             tarefa_del = int(input("Digite o índice da tarefa que deseja excluir: \n"))
