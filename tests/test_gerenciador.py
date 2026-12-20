@@ -23,7 +23,7 @@ def test_listar_tarefas(capsys):
         {
             "tarefa": "Estudar python",
             "descricao": "Praticar funções",
-            "situacao": "Em andamento",
+            "andamento": "Em andamento",
             "concluida": False
         }
     ]
@@ -36,4 +36,62 @@ def test_listar_tarefas(capsys):
     assert "Praticar funções" in saida.out
     assert "Em andamento" in saida.out
 
-    
+def test_concluir_tarefa(monkeypatch):
+    lista = [
+        {
+            "tarefa": "Estudar python",
+            "descricao": "Praticar funções",
+            "concluida": False,
+            "andamento": "Em andamento"
+        }
+    ]
+
+    respostas = iter(["1", "s"])
+
+    monkeypatch.setattr("builtins.input", lambda _: next(respostas))
+
+    concluir_tarefa(lista)
+
+    assert lista[0]["concluida"] == True
+    assert lista[0]["andamento"] == "Concluída"
+
+def test_editar_tarefa(monkeypatch):
+    lista = [
+        {
+            "tarefa": "Estudar",
+            "descricao": "Python",
+            "concluida": False,
+            "andamento": "Em andamento"
+        }
+    ]
+
+    respostas = iter([
+        "1",
+        "Estudar python",
+        "Praticar funções"
+    ])
+
+    monkeypatch.setattr("builtins.input", lambda _: next(respostas))
+
+    editar_tarefa(lista)
+
+    assert lista[0]["tarefa"] == "Estudar python"
+    assert lista[0]["descricao"] == "Praticar funções"
+
+def test_excluir_tarefa(monkeypatch):
+    lista = [
+        {
+            "tarefa": "Estudar python",
+            "descricao": "Praticar funções",
+            "concluida": False,
+            "andamento": "Em andamento"
+        }
+    ]
+
+    respostas = iter(["1", "s"])
+
+    monkeypatch.setattr("builtins.input", lambda _: next(respostas))
+
+    excluir_tarefa(lista)
+
+    assert not lista
