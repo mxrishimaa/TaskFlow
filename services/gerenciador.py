@@ -1,22 +1,20 @@
-def adicionar_tarefa(lista_tarefas):
+def adicionar_tarefa(lista_tarefas, tarefa_name, tarefa_desc):
     
-    tarefa_name = ""
-    
-    while tarefa_name == "":
-        tarefa_name = input("Qual o nome da tarefa?\n").capitalize().strip()
+    if not tarefa_name:
+        raise ValueError("O nome da tarefa não pode estar vazio.")
                 
-        if tarefa_name != "":
-            tarefa_desc = input("Digite a descrição da tarefa: ").strip()
-            lista_tarefas.append({
-                "tarefa": tarefa_name, 
-                "descricao": tarefa_desc,
-                "concluida": False,
-                "andamento": "Em andamento"
-                })
+    if tarefa_name != "":
+        tarefa_desc = input("Digite a descrição da tarefa: ").strip()
+        lista_tarefas.append({
+            "tarefa": tarefa_name, 
+            "descricao": tarefa_desc,
+            "concluida": False,
+            "andamento": "Em andamento"
+            })
             
-            print("Tarefa adicionada com sucesso! Para listar as tarefas, digite '2' no menu principal.")
-        else:
-            print("O nome da tarefa não pode estar vazio. Tente novamente")
+        return("Tarefa adicionada com sucesso! Para listar as tarefas, digite '2' no menu principal.")
+    else:
+        return("O nome da tarefa não pode estar vazio. Tente novamente")
 
 def listar_tarefas(lista_tarefas):
     if not lista_tarefas:
