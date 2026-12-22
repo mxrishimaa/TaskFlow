@@ -1,22 +1,30 @@
 from services.gerenciador import adicionar_tarefa, listar_tarefas, concluir_tarefa, excluir_tarefa, editar_tarefa
+import pytest
 
-def test_adicionar_tarefa(monkeypatch):
+def test_adicionar_tarefa():
     lista = []
 
-    respostas = iter([
+    resultado = adicionar_tarefa(
+        lista,
         "Estudar python",
         "Praticar funções"
-    ])
-
-    monkeypatch.setattr("builtins.input", lambda _: next(respostas))
-
-    adicionar_tarefa(lista)
-
+    )
     assert len(lista) == 1
     assert lista[0]["tarefa"] == "Estudar python"
     assert lista[0]["descricao"] == "Praticar funções"
     assert lista[0]["concluida"] == False
+    assert lista[0]["andamento"] == "Em andamento"
+
+    assert resultado == lista[0]
     pass
+
+def test_nome_vazio_adicionar_tarefa():
+    lista = []
+
+    with pytest.raises(ValueError):
+        adicionar_tarefa(lista, "", "Praticar funções")
+
+    assert len(lista) == 0
 
 def test_listar_tarefas(capsys):
     lista = [
@@ -27,6 +35,15 @@ def test_listar_tarefas(capsys):
             "concluida": False
         }
     ]
+
+    assert len(lista) == 1
+    assert lista[0]["tarefa"] == "Estudar python"
+    assert lista[0]["descricao"] == "Praticar funções"
+    assert lista[0]["concluida"] == False
+    pass
+
+def test_listar_tarefas(capsys):
+
 
     listar_tarefas(lista)
 

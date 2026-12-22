@@ -1,31 +1,34 @@
 def adicionar_tarefa(lista_tarefas, tarefa_name, tarefa_desc):
-    
+
     if not tarefa_name:
         raise ValueError("O nome da tarefa não pode estar vazio.")
-                
-    if tarefa_name != "":
-        tarefa_desc = input("Digite a descrição da tarefa: ").strip()
-        lista_tarefas.append({
-            "tarefa": tarefa_name, 
-            "descricao": tarefa_desc,
-            "concluida": False,
-            "andamento": "Em andamento"
-            })
-            
-        return("Tarefa adicionada com sucesso! Para listar as tarefas, digite '2' no menu principal.")
-    else:
-        return("O nome da tarefa não pode estar vazio. Tente novamente")
+    
+    tarefa_name = tarefa_name.capitalize().strip()
+    tarefa_desc = tarefa_desc.strip()        
+    
+    nova_tarefa = ({
+        "tarefa": tarefa_name, 
+        "descricao": tarefa_desc,
+        "concluida": False,
+        "andamento": "Em andamento"
+        })
+
+    lista_tarefas.append(nova_tarefa)
+
+    return(nova_tarefa)
 
 def listar_tarefas(lista_tarefas):
     if not lista_tarefas:
         print("A lista está vazia")
     else:
+        return
         for indice, tarefa in enumerate(lista_tarefas, start=1):
             print(f"\n{indice} - {tarefa['tarefa']}")
             print(f"Descrição: {tarefa['descricao']}")
             print(f"Situação: {tarefa['andamento']}")
+            
 
-def concluir_tarefa(lista_tarefas):
+def concluir_tarefa(lista_tarefas, confirmacao_conclusao):
     if not lista_tarefas:
         print("A lista está vazia")
     else:
@@ -51,7 +54,7 @@ def concluir_tarefa(lista_tarefas):
         else:
             print("A tarefa não existe") 
 
-def editar_tarefa(lista_tarefas):
+def editar_tarefa(lista_tarefas, novo_nome, nova_desc):
     if not lista_tarefas:
         print("A lista está vazia")
     else:
@@ -80,7 +83,7 @@ def editar_tarefa(lista_tarefas):
         else:
             print("A tarefa não existe.")
 
-def excluir_tarefa(lista_tarefas):
+def excluir_tarefa(lista_tarefas, confirmacao_exclusao):
     if not lista_tarefas:
         print("A lista está vazia.")
     else:
