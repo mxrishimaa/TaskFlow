@@ -9,6 +9,7 @@ def test_adicionar_tarefa():
         "Estudar python",
         "Praticar funções"
     )
+
     assert len(lista) == 1
     assert lista[0]["tarefa"] == "Estudar python"
     assert lista[0]["descricao"] == "Praticar funções"
@@ -26,34 +27,30 @@ def test_nome_vazio_adicionar_tarefa():
 
     assert len(lista) == 0
 
-def test_listar_tarefas(capsys):
-    lista = [
-        {
-            "tarefa": "Estudar python",
-            "descricao": "Praticar funções",
-            "andamento": "Em andamento",
-            "concluida": False
-        }
-    ]
+def test_listar_tarefas():
 
-    assert len(lista) == 1
-    assert lista[0]["tarefa"] == "Estudar python"
-    assert lista[0]["descricao"] == "Praticar funções"
-    assert lista[0]["concluida"] == False
-    pass
+    lista = [{
+        "tarefa": "Estudar python",
+        "descricao": "Praticar funções",
+        "andamento": "Em andamento",
+        "concluida": False
+    }]
 
-def test_listar_tarefas(capsys):
+    resultado = listar_tarefas(lista)
 
+    assert resultado == lista
+    assert len(resultado) == 1
 
-    listar_tarefas(lista)
+def test_lista_vazia_listar_tarefas():
 
-    saida = capsys.readouterr()
+    lista = []
 
-    assert "Estudar python" in saida.out
-    assert "Praticar funções" in saida.out
-    assert "Em andamento" in saida.out
+    resultado = listar_tarefas(lista)
 
-def test_concluir_tarefa(monkeypatch):
+    assert resultado == []
+    assert len(resultado) == 0
+    
+def test_concluir_tarefa(lista_tarefas, tarefa_indice):
     lista = [
         {
             "tarefa": "Estudar python",
@@ -63,16 +60,12 @@ def test_concluir_tarefa(monkeypatch):
         }
     ]
 
-    respostas = iter(["1", "s"])
-
-    monkeypatch.setattr("builtins.input", lambda _: next(respostas))
-
-    concluir_tarefa(lista)
+    resultado = concluir_tarefa(lista)
 
     assert lista[0]["concluida"] == True
     assert lista[0]["andamento"] == "Concluída"
 
-def test_editar_tarefa(monkeypatch):
+def test_editar_tarefa(lista, ):
     lista = [
         {
             "tarefa": "Estudar",
