@@ -66,27 +66,3 @@ def excluir_tarefa(lista_tarefas, tarefa_indice):
     lista_tarefas.pop(tarefa)
 
     return lista_tarefas
-
-            
-        try:
-            tarefa_del = int(input("Digite o índice da tarefa que deseja excluir: \n"))
-        except ValueError:
-            print("Valor inválido! Digite apenas números\n")
-            return
-
-        if 1 <= tarefa_del <= len(lista_tarefas):
-            tarefa_select = lista_tarefas[tarefa_del - 1]
-            print(f"A tarefa escolhida foi {tarefa_del} - {tarefa_select['tarefa']}")
-
-            confirmacao_del = input("Confirme a exclusão com (Y/S) ou cancele com (N): ").strip().lower()
-
-            if confirmacao_del in ["y", "s"]:
-                lista_tarefas.pop(tarefa_del - 1)
-                print("A tarefa foi excluida com sucesso.\n")
-            
-            elif confirmacao_del == "n":
-                print("Operação cancelada.\n")
-            else:
-                print("Opção inválida, tente novamente!\n")
-        else:
-            print("A tarefa não existe.\n")

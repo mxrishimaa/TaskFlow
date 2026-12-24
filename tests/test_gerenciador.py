@@ -50,7 +50,7 @@ def test_lista_vazia_listar_tarefas():
     assert resultado == []
     assert len(resultado) == 0
     
-def test_concluir_tarefa(lista_tarefas, tarefa_indice):
+def test_concluir_tarefa():
     lista = [
         {
             "tarefa": "Estudar python",
@@ -60,12 +60,21 @@ def test_concluir_tarefa(lista_tarefas, tarefa_indice):
         }
     ]
 
-    resultado = concluir_tarefa(lista)
+    resultado = concluir_tarefa(lista, 1)
 
+    assert resultado == lista
     assert lista[0]["concluida"] == True
     assert lista[0]["andamento"] == "Concluída"
 
-def test_editar_tarefa(lista, ):
+def test_concluir_tarefa_lista_vazia():
+    lista = []
+
+    with pytest.raises(ValueError):
+        concluir_tarefa(lista, 1)
+        
+    assert not lista
+
+def test_editar_tarefa():
     lista = [
         {
             "tarefa": "Estudar",
@@ -75,20 +84,17 @@ def test_editar_tarefa(lista, ):
         }
     ]
 
-    respostas = iter([
-        "1",
-        "Estudar python",
-        "Praticar funções"
-    ])
+    tarefa_indice = 1
+    novo_nome = "Estudar python"
+    nova_desc = "Praticar funções"
 
-    monkeypatch.setattr("builtins.input", lambda _: next(respostas))
+    resultado = editar_tarefa(lista, tarefa_indice, novo_nome, nova_desc)
 
-    editar_tarefa(lista)
+    assert lista[0]["tarefa"] == novo_nome.capitalize().strip()
+    assert lista[0]["descricao"] == nova_desc.strip()
+    assert resultado == lista
 
-    assert lista[0]["tarefa"] == "Estudar python"
-    assert lista[0]["descricao"] == "Praticar funções"
-
-def test_excluir_tarefa(monkeypatch):
+def test_excluir_tarefa():
     lista = [
         {
             "tarefa": "Estudar python",
@@ -98,10 +104,9 @@ def test_excluir_tarefa(monkeypatch):
         }
     ]
 
-    respostas = iter(["1", "s"])
+    indice_tarefa = 1
 
-    monkeypatch.setattr("builtins.input", lambda _: next(respostas))
+    resultado = excluir_tarefa(lista, indice_tarefa)
 
-    excluir_tarefa(lista)
-
+    assert resultado == []
     assert not lista
